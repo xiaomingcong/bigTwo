@@ -1,0 +1,11 @@
+<view class="page result-page">
+  <view class="card result-card">
+    <view class="result-title">本局结束</view>
+    <view class="winner">{{players[0]}} 获胜</view>
+    <view wx:for="{{scores}}" wx:key="index" class="score-row">
+      <view>{{index + 1}}. {{players[index]}} · 剩余{{remaining[index]}}张</view>
+      <view class="{{item >= 0 ? 'positive' : 'negative'}}">{{item >= 0 ? '+' : ''}}{{item}}</view>
+    </view>
+    <button class="primary-button" bindtap="backHome">返回大厅</button>
+  </view>
+</view>

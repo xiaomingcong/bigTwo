@@ -1,0 +1,17 @@
+<view class="page index-page">
+  <view class="hero">
+    <view class="title">锄大地</view>
+    <view class="subtitle">Big Two · 四人扑克对战</view>
+  </view>
+  <view class="card actions">
+    <button class="primary-button" bindtap="createRoom">创建房间</button>
+    <input class="room-input" placeholder="输入房间号" maxlength="6" bindinput="onRoomCodeInput" />
+    <button bindtap="joinRoom">加入房间</button>
+  </view>
+  <view class="card rules">
+    <view class="section-title">当前规则</view>
+    <view>方块3持有者首出，第一手不强制带方块3</view>
+    <view>2可进入顺子，A2345合法，JQKA2不合法</view>
+    <view>不启用炸弹加倍，结算采用零和积分</view>
+  </view>
+</view>

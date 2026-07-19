@@ -1,0 +1,20 @@
+.index-page {
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 4vh 5vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero { text-align: center; margin-bottom: 4vh; }
+.title { color: #102a43; font-size: 8vh; line-height: 1.1; font-weight: 700; letter-spacing: 1vh; }
+.subtitle { color: #627d98; font-size: 3vh; margin-top: 1vh; }
+.actions { width: 76vw; max-width: 720px; margin: 0 auto; padding: 3vh 4vw; box-sizing: border-box; }
+.actions button { height: 8vh; line-height: 8vh; font-size: 3vh; padding: 0; }
+.room-input { box-sizing: border-box; width: 100%; height: 8vh; border: 2rpx solid #d9e2ec; border-radius: 1vh; padding: 0 2vw; margin: 2vh 0; font-size: 3vh; }
+.rules { width: 76vw; max-width: 720px; margin: 3vh auto 0; padding: 2vh 3vw; box-sizing: border-box; color: #627d98; font-size: 2.4vh; line-height: 1.7; }
+.section-title { color: #243b53; font-size: 2.8vh; font-weight: 700; margin-bottom: .5vh; }

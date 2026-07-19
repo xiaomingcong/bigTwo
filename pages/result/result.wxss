@@ -1,0 +1,7 @@
+.result-page { padding-top: 120rpx; }
+.result-card { max-width: 680rpx; margin: 0 auto; }
+.result-title { color: #627d98; text-align: center; font-size: 28rpx; }
+.winner { color: #2f80ed; font-size: 52rpx; font-weight: 700; text-align: center; margin: 24rpx 0 44rpx; }
+.score-row { display: flex; justify-content: space-between; border-bottom: 1rpx solid #e6edf3; padding: 22rpx 0; font-size: 30rpx; }
+.positive { color: #168f5b; font-weight: 700; }
+.negative { color: #d64545; font-weight: 700; }

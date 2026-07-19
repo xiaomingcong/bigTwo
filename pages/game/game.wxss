@@ -1,0 +1,276 @@
+/* 牌桌页面固定横屏并锁定一屏显示，避免上下滚动。 */
+.game-page {
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  padding: 1.5vh 2.5vw;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.topbar {
+  height: 5vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #627d98;
+  font-size: 2.2vh;
+}
+
+.room-label { color: #9fb3c8; }
+.status { color: #2f80ed; }
+
+/* 绿色牌桌区域，玩家座位和上一手牌都定位在这里。 */
+.table {
+  position: relative;
+  height: 51vh;
+  padding: 0;
+  overflow: hidden;
+  background: #1f7a5c;
+  color: #fff;
+}
+
+.seat {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1vh;
+  font-size: 1.9vh;
+}
+
+.seat-top { top: 1.5vh; left: 50%; transform: translateX(-50%); flex-direction: column; }
+.seat-left { left: 1.5vw; top: 50%; transform: translateY(-50%); flex-direction: column; }
+.seat-right { right: 1.5vw; top: 50%; transform: translateY(-50%); flex-direction: column; }
+.seat-bottom { bottom: 1.5vh; left: 50%; transform: translateX(-50%); flex-direction: column; }
+
+.avatar {
+  width: 6vh;
+  height: 6vh;
+  line-height: 6vh;
+  text-align: center;
+  border-radius: 50%;
+  background: #486581;
+}
+
+.avatar.self { background: #2f80ed; }
+
+.center-message {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #d9f2e6;
+  font-size: 2.8vh;
+  white-space: nowrap;
+}
+
+.hint { color: #9fb3c8; font-size: 1.9vh; margin-top: 1vh; }
+.hand-title { height: 4vh; line-height: 4vh; font-size: 2.2vh; font-weight: 700; }
+
+/* 手牌区域；左右会为其他组件和操作按钮预留空间。 */
+.hand {
+  width: 100%;
+  height: 22vh;
+  padding-top: 2vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.45vw;
+  white-space: normal;
+  overflow: visible;
+}
+
+/* 单张手牌的基础样式，selected 状态负责上移和高亮。 */
+.playing-card {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 6.8vw;
+  height: 18vh;
+  border: 0.35vh solid transparent;
+  border-radius: 0.8vh;
+  background: #fff;
+  color: #243b53;
+  box-sizing: border-box;
+  padding: 1.2vh 0.5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0.5vh 1.2vh rgba(0, 0, 0, .16);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+
+.playing-card.selected {
+  position: relative;
+  z-index: 2;
+  transform: translateY(-3.5vh) scale(1.04);
+  border-color: #f6c344;
+  box-shadow: 0 1vh 1.8vh rgba(246, 195, 68, .42);
+}
+
+.rank { font-size: 2.8vh; font-weight: 700; }
+.suit { font-size: 4vh; align-self: center; }
+.red { color: #d64545; }
+
+.controls {
+  height: 9vh;
+  display: flex;
+  gap: 1.5vw;
+  align-items: center;
+}
+
+.controls button {
+  flex: 1;
+  height: 7vh;
+  line-height: 7vh;
+  font-size: 2.6vh;
+  padding: 0;
+}
+
+.controls .primary-button { margin-top: 0; }
+.last-play-title { color: #d9f2e6; font-size: 1.9vh; margin-bottom: 0.8vh; }
+.last-play-cards { display: flex; justify-content: center; gap: 0.45vw; }
+.last-play-card { width: 5.2vw; height: 10vh; padding: 0.8vh 0.35vw; box-sizing: border-box; border-radius: 0.7vh; background: #fff; color: #243b53; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 0.4vh 1vh rgba(0, 0, 0, .2); }
+.last-play-rank { font-size: 2.1vh; font-weight: 700; }
+.last-play-suit { align-self: center; font-size: 3vh; }
+.no-last-play { color: #d9f2e6; font-size: 2.8vh; }
+.active-seat .avatar { box-shadow: 0 0 0 0.5vh #f6c344, 0 0 1.6vh rgba(246, 195, 68, .8); }
+.active-seat { color: #f6c344; }
+.hand-disabled { opacity: .72; }
+button[disabled] { opacity: .55; }
+.topbar-right { display: flex; align-items: center; gap: 1vw; }
+.topbar > view:first-child { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.score-button { min-width: 5vw; height: 5vh; line-height: 5vh; margin: 0; padding: 0 1.2vw; font-size: 2vh; background: #fff; color: #2f80ed; border: 1rpx solid #b8cbe0; }
+.modal-mask { position: fixed; z-index: 10; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(16, 42, 67, .58); }
+.modal-card { width: 58vw; max-height: 78vh; box-sizing: border-box; padding: 3vh 3vw; border-radius: 1.5vh; background: #fff; color: #243b53; box-shadow: 0 1vh 3vh rgba(0, 0, 0, .28); }
+.modal-title { text-align: center; font-size: 3vh; font-weight: 700; color: #102a43; margin-bottom: 2vh; }
+.room-score-row, .score-row { display: flex; justify-content: space-between; align-items: center; padding: 1.5vh 0; border-bottom: 1rpx solid #e6edf3; font-size: 2.4vh; }
+.score-panel button, .round-result button { margin-top: 2vh; }
+.round-winner { text-align: center; color: #2f80ed; font-size: 3vh; font-weight: 700; margin-bottom: 1vh; }
+.result-mask { z-index: 20; }
+.ready-state { display: block; color: #9fb3c8; font-size: 1.7vh; margin-top: .5vh; }
+.ready-state.ready { color: #7ee2a8; }
+.ready-area { position: relative; top: -30px; height: 9vh; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1vh; }
+.ready-button { width: 26vw; margin: 0; height: 7vh; line-height: 7vh; padding: 0; font-size: 2.8vh; background: #2f80ed; color: #fff; }
+.ready-button[disabled] { background: #7b8794; }
+.ready-hint { color: #627d98; font-size: 2.2vh; }
+.error-message { height: 3vh; line-height: 3vh; padding-top: 0.8vh; box-sizing: border-box; color: #f6c344; text-align: center; font-size: 2.1vh; font-weight: 600; visibility: hidden; }
+.error-message.visible { visibility: visible; }
+
+.game-page { position: relative; }
+.game-page .hand { position: relative; top: 15px; width: calc(100% - 14vw - 120px); margin-left: 120px; margin-right: 14vw; }
+.game-page .controls { position: absolute; right: 2vw; bottom: 2vh; transform: translate(-30px, -30px); width: 10vh; height: auto; display: flex; flex-direction: column; gap: 2vh; align-items: center; }
+.game-page .controls button { flex: none; width: 10vh; height: 10vh; line-height: 10vh; margin: 0; padding: 0; border-radius: 50%; font-size: 2.2vh; }
+.game-page .controls .primary-button { margin-top: 0; background: #2f80ed; }
+.game-page .controls .pass-button { background: #f48fb1; color: #fff; }
+
+.topbar { position: relative; justify-content: center; }
+.topbar > view:first-child { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.score-button { min-width: 5vw; }
+
+.topbar { position: relative; display: block; }
+.room-code { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+.topbar-right { position: absolute; z-index: 3; right: 0; top: 50%; transform: translateY(-50%); display: block; }
+.topbar-right .score-button { display: block; min-width: 5vw; height: 4vh; line-height: 4vh; margin: 0; padding: 0 1vw; box-sizing: border-box; border: 1px solid #b8cbe0; }
+
+/* Final topbar alignment: center content within the full header band. */
+.game-page .topbar {
+  position: relative;
+  display: block;
+  height: 5vh;
+}
+.game-page .room-code {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.game-page .topbar-right {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+.game-page .topbar-right .score-button {
+  height: 4vh;
+  line-height: 4vh;
+}
+/* Header container sits between the screen top and the table border. */
+/* 顶部容器：左侧功能按钮、中央房间号、右侧积分按钮。 */
+.game-page > .topbar {
+  position: relative;
+  width: 100%;
+  height: 5vh;
+  box-sizing: border-box;
+  display: block;
+}
+.game-page > .topbar .room-code {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.game-page > .topbar .topbar-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+.game-page > .topbar .score-button {
+  min-width: 5vw;
+  height: 4vh;
+  line-height: 4vh;
+  margin: 0;
+  padding: 0 1vw;
+  box-sizing: border-box;
+}
+/* Final score button centering inside the header container. */
+.game-page > .topbar .topbar-right {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  bottom: auto;
+  height: 4vh;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+}
+.game-page > .topbar .topbar-right .score-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 4vh;
+  line-height: 1;
+  margin: 0;
+  padding: 0 1vw;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+.game-page > .topbar .topbar-left { position: absolute; top: 0; left: 15px; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 0.7vw; }
+.game-page > .topbar .icon-button { width: 4vh; height: 4vh; min-height: 0; margin: 0; padding: 0; border: 1px solid #b8cbe0; border-radius: 50%; background: #fff; color: #243b53; display: flex; align-items: center; justify-content: center; font-size: 2.1vh; line-height: 1; }
+.game-page > .topbar .back-button { font-size: 3vh; color: #2f80ed; }
+.game-page > .topbar .music-button { position: relative; }
+.game-page > .topbar .music-slash { position: absolute; left: 50%; top: 50%; color: #d64545; font-size: 4vh; font-weight: 700; line-height: 1; transform: translate(-50%, -50%) rotate(0deg); pointer-events: none; }
+
+/* 缩小右上角积分按钮，避免旧的 min-width 和 padding 把它撑宽。 */
+.game-page > .topbar .score-button { width: 2.5vw; min-width: 2.5vw; padding: 0; white-space: nowrap; font-size: 1.8vh; }
+
+/* 积分按钮显示当前玩家累计积分，宽度按文字留出空间。 */
+.game-page > .topbar .score-button { width: auto; min-width: 10vw; padding: 0 1vw; white-space: nowrap; font-size: 1.8vh; }

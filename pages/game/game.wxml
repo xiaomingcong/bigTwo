@@ -1,0 +1,32 @@
+<view class="page game-page">
+  <view class="topbar">
+    <view class="topbar-left"><button class="icon-button back-button" bindtap="backToLobby">←</button><button class="icon-button" bindtap="toggleSound">{{soundOn ? "🔊" : "🔇"}}</button><button class="icon-button music-button" bindtap="toggleMusic"><text>🎵</text><text wx:if="{{!musicOn}}" class="music-slash">╲</text></button></view>
+    <view class="room-code"><text class="room-label">房间</text> {{roomCode}}</view>
+    <view class="topbar-right"><button class="score-button" bindtap="toggleScorePanel">积分：{{roomScores[0]}}</button></view>
+  </view>
+  <view class="table card">
+    <view class="seat seat-top {{currentTurn === 2 ? 'active-seat' : ''}}"><view class="avatar">林</view><view>林先生 · {{aiHands[1].length}}张 <text wx:if="{{!gameStarted}}" class="ready-state {{readyPlayers[2] ? 'ready' : ''}}">{{readyPlayers[2] ? '已准备' : '等待准备'}}</text></view></view>
+    <view class="seat seat-left {{currentTurn === 3 ? 'active-seat' : ''}}"><view class="avatar">王</view><view>王小姐 · {{aiHands[2].length}}张 <text wx:if="{{!gameStarted}}" class="ready-state {{readyPlayers[3] ? 'ready' : ''}}">{{readyPlayers[3] ? '已准备' : '等待准备'}}</text></view></view>
+    <view class="center-message">
+      <view wx:if="{{lastPlay && lastPlay.length}}" class="last-play-title">上一手出牌 · {{lastPlayPlayerName}}</view>
+      <view wx:if="{{lastPlay && lastPlay.length}}" class="last-play-cards"><view wx:for="{{lastPlay}}" wx:key="id" class="last-play-card"><view class="last-play-rank {{item.suit === 'H' || item.suit === 'D' ? 'red' : ''}}">{{item.rank}}</view><view class="last-play-suit {{item.suit === 'H' || item.suit === 'D' ? 'red' : ''}}">{{item.suit === 'D' ? '♦' : item.suit === 'C' ? '♣' : item.suit === 'H' ? '♥' : '♠'}}</view></view></view>
+      <view wx:else class="no-last-play">{{previewType}}</view>
+      <view class="hint">{{currentTurn === 0 ? '轮到你出牌' : currentPlayerName + '思考中 ' + thinkingSeconds + '秒'}}</view>
+    </view>
+    <view class="seat seat-right {{currentTurn === 1 ? 'active-seat' : ''}}"><view class="avatar">陈</view><view>陈先生 · {{aiHands[0].length}}张 <text wx:if="{{!gameStarted}}" class="ready-state {{readyPlayers[1] ? 'ready' : ''}}">{{readyPlayers[1] ? '已准备' : '等待准备'}}</text></view></view>
+    <view class="seat seat-bottom {{currentTurn === 0 ? 'active-seat' : ''}}"><view class="avatar self">我</view><view>我 · {{hand.length}}张 <text wx:if="{{!gameStarted}}" class="ready-state {{readyPlayers[0] ? 'ready' : ''}}">{{readyPlayers[0] ? '已准备' : '等待准备'}}</text></view></view>
+  </view>
+  <view class="error-message {{errorMessage ? 'visible' : ''}}">{{errorMessage}}</view>
+  <view class="hand-title">我的手牌</view>
+  <view class="hand" catchtouchmove="moveSelect" bindtouchend="endSelect" catchtouchcancel="endSelect"><view wx:for="{{hand}}" wx:key="id" class="playing-card {{item.selected ? 'selected' : ''}} {{roundResultVisible ? 'hand-disabled' : ''}}" data-id="{{item.id}}" data-index="{{index}}" bindtap="toggleCard" bindtouchstart="startSelect"><view class="rank {{item.suit === 'H' || item.suit === 'D' ? 'red' : ''}}">{{item.rank}}</view><view class="suit {{item.suit === 'H' || item.suit === 'D' ? 'red' : ''}}">{{item.suit === 'D' ? '♦' : item.suit === 'C' ? '♣' : item.suit === 'H' ? '♥' : '♠'}}</view></view></view>
+  <view wx:if="{{!gameStarted}}" class="ready-area">
+    <button class="ready-button" disabled="{{readyPlayers[0]}}" bindtap="ready">{{readyPlayers[0] ? '已准备' : '准备'}}</button>
+    <view class="ready-hint">{{readyPlayers[0] ? '等待其他玩家准备' : '点击准备加入本局'}}</view>
+  </view>
+  <view wx:else class="controls">
+    <button disabled="{{currentTurn !== 0 || roundResultVisible}}" class="primary-button" bindtap="play">出牌</button>
+    <button disabled="{{currentTurn !== 0 || roundResultVisible}}" class="pass-button" bindtap="pass">过牌</button>
+  </view>
+  <view wx:if="{{scorePanelVisible}}" class="modal-mask" catchtap="closeScorePanel"><view class="score-panel modal-card" catchtap="stopModalTap"><view class="modal-title">本房间累计积分</view><view wx:for="{{roomScores}}" wx:key="index" class="room-score-row"><view>{{index + 1}}. {{index === 0 ? '我' : index === 1 ? '陈先生' : index === 2 ? '林先生' : '王小姐'}}</view><view class="{{item >= 0 ? 'positive' : 'negative'}}">{{item >= 0 ? '+' : ''}}{{item}}</view></view><button catchtap="closeScorePanel">关闭</button></view></view>
+  <view wx:if="{{roundResultVisible}}" class="modal-mask result-mask"><view class="round-result modal-card"><view class="modal-title">本轮积分</view><view class="round-winner">{{roundResult.players[0]}} 获胜</view><view wx:for="{{roundResult.scores}}" wx:key="index" class="score-row"><view>{{index + 1}}. {{roundResult.players[index]}} · 剩余{{roundResult.remaining[index]}}张</view><view class="{{item >= 0 ? 'positive' : 'negative'}}">{{item >= 0 ? '+' : ''}}{{item}}</view></view><button class="primary-button" bindtap="closeRoundResult">知道了</button></view></view>
+</view>
